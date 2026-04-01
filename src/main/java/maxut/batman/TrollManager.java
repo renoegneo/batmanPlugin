@@ -54,13 +54,30 @@ public class TrollManager {
         Location loc = findSmartLocation(target);
         if (loc == null) return;
 
-        // Если моб не умеет летать — приземляем его
-        if (!type.isFlyable()) {
+        // Проверяем, является ли класс моба наследником летающих существ
+        // или просто проверяем конкретно летучую мышь (самый частый случай)
+        boolean isFlyer = isFlyingEntity(type);
+
+        if (!isFlyer) {
             loc = findGround(loc);
         }
 
         loc.getWorld().spawnEntity(loc, type);
     }
+
+    // Добавь этот вспомогательный метод в TrollManager
+    private boolean isFlyingEntity(EntityType type) {
+        Class<?> entityClass = type.getEntityClass();
+        if (entityClass == null) return false;
+
+        // Проверяем, относится ли моб к летающим (Flying) или летучим мышам (Ambient)
+        return org.bukkit.entity.Flying.class.isAssignableFrom(entityClass) ||
+                org.bukkit.entity.Ambient.class.isAssignableFrom(entityClass) ||
+                type == EntityType.BAT ||
+                type == EntityType.PHANTOM ||
+                type == EntityType.GHAST;
+    }
+
 
     private Location findSmartLocation(Player player) {
         World world = player.getWorld();
@@ -97,7 +114,7 @@ public class TrollManager {
             if (check.getBlock().getType().isSolid()) return check.add(0, 1, 0);
             check.subtract(0, 1, 0);
         }
-        return loc; // Если пола нет — спавним в воздухе, упадет сам
+        return loc; // Если пола нет — спавним в воздухе, он упадет сам
     }
 
     public void stopAll() {
