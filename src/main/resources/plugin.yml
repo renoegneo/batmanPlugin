@@ -1,0 +1,9 @@
+name: Batman
+version: '1.0'
+main: maxut.batman.Batman
+api-version: '1.21'
+commands:
+  batman:
+    description: A command for batmaning
+    usage: /batman <player> [mob] [freq]
+    permission: batman.admin
