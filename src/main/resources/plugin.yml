@@ -1,7 +1,7 @@
 name: Batman
 version: '1.0'
 main: maxut.batman.Batman
-api-version: '1.21'
+api-version: '1.21.11'
 commands:
   batman:
     description: A command for batmaning

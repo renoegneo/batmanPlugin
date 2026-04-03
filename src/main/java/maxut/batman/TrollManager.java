@@ -71,11 +71,15 @@ public class TrollManager {
         if (entityClass == null) return false;
 
         // Проверяем, относится ли моб к летающим (Flying) или летучим мышам (Ambient)
-        return org.bukkit.entity.Flying.class.isAssignableFrom(entityClass) ||
-                org.bukkit.entity.Ambient.class.isAssignableFrom(entityClass) ||
-                type == EntityType.BAT ||
+        return type == EntityType.BAT ||
                 type == EntityType.PHANTOM ||
-                type == EntityType.GHAST;
+                type == EntityType.GHAST ||
+                type == EntityType.BEE ||
+                type == EntityType.BLAZE ||
+                type == EntityType.WITHER ||
+                type == EntityType.ENDER_DRAGON ||
+                type == EntityType.HAPPY_GHAST ||
+                type == EntityType.BREEZE;
     }
 
 
@@ -120,5 +124,9 @@ public class TrollManager {
     public void stopAll() {
         activeTrolls.values().forEach(BukkitTask::cancel);
         activeTrolls.clear();
+    }
+    public void cleanupPlayer(java.util.UUID id) {
+        BukkitTask task = activeTrolls.remove(id);
+        if (task != null) task.cancel();
     }
 }

@@ -14,6 +14,8 @@ public final class Batman extends JavaPlugin {
         getCommand("batman").setExecutor(cmd);
         getCommand("batman").setTabCompleter(cmd); // Добавляем подсказки
 
+        getServer().getPluginManager().registerEvents(new PlayerQuitListener(trollManager), this);
+
         getLogger().info("Batman Plugin Ready.");
     }
 
