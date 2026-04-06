@@ -1,0 +1,3 @@
+Note:
+the plugin doesnt work well:( 
+It will be rewritten 
